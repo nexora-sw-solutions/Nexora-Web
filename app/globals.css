@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020205;
+  --foreground: #ffffff;
+
+  --background-rgb: 2, 2, 8;
+  --foreground-rgb: 255, 255, 255;
+
+  --nexora-purple: #a855f7;
+  --nexora-purple-glow: rgba(168, 85, 247, 0.4);
+  --nexora-orange: #f97316;
+  --nexora-orange-glow: rgba(249, 115, 22, 0.4);
+  --nexora-magenta: #d946ef;
+  --nexora-magenta-glow: rgba(217, 70, 239, 0.4);
+  --nexora-indigo: #6366f1;
+  --nexora-indigo-glow: rgba(99, 102, 241, 0.4);
+  --nexora-cyan: #06b6d4;
+
+  --section-padding: 8rem 1.5rem;
+
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+
+  --pattern-opacity: 0.05;
+}
+
+.light {
+  --background: #ffffff;
+  --foreground: #020205;
+
+  --background-rgb: 255, 255, 255;
+  --foreground-rgb: 2, 2, 8;
+
+  --nexora-purple-glow: rgba(168, 85, 247, 0.1);
+  --nexora-orange-glow: rgba(249, 115, 22, 0.1);
+
+  --glass-bg: rgba(0, 0, 0, 0.02);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+
+  --pattern-opacity: 0.1;
+}
+
+@theme {
+  --color-brand-purple: var(--nexora-purple);
+  --color-brand-orange: var(--nexora-orange);
+  --color-brand-magenta: var(--nexora-magenta);
+  --color-brand-indigo: var(--nexora-indigo);
+  --color-brand-cyan: var(--nexora-cyan);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 6s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 0.4;
+      filter: blur(100px);
+    }
+
+    50% {
+      opacity: 0.7;
+      filter: blur(140px);
+    }
+  }
+
+  @keyframes border-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+@utility glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+@utility glass-gradient-border {
+  position: relative;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  border-radius: inherit;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius, 9999px) + 2px);
+    padding: 4px;
+    background: linear-gradient(135deg,
+        var(--nexora-purple),
+        var(--nexora-magenta),
+        var(--nexora-orange),
+        var(--nexora-purple));
+    background-size: 300% 300%;
+    /* Modern, GPU-stable masking */
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    transition: padding 0.5s ease, inset 0.5s ease, border-radius 0.5s ease;
+    will-change: padding, inset, border-radius;
+  }
+
+  &:hover::before {
+    animation: border-rotate 4s linear infinite;
+    padding: 4px;
+    inset: -2px;
+    border-radius: calc(var(--radius, 9999px) + 2px);
+  }
+
+
+
+  /* Internal Shine Effect */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.05) 45%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 55%,
+        transparent 70%);
+    background-size: 200% 100%;
+    background-position: 200% 0;
+    transition: background-position 0.8s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &:hover::after {
+    background-position: -200% 0;
+  }
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(var(--foreground) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: var(--pattern-opacity);
+}
+
+@utility grid-pattern {
+  background-image: linear-gradient(to right, var(--foreground) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--foreground) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: var(--pattern-opacity);
+}
+
+@utility mesh-glow {
+  filter: blur(120px);
+  opacity: 0.5;
+  mix-blend-mode: plus-lighter;
+}
+
+@utility neon-glow-purple {
+  box-shadow: 0 0 20px var(--nexora-purple-glow), 0 0 40px var(--nexora-purple-glow);
+}
+
+@utility neon-glow-orange {
+  box-shadow: 0 0 20px var(--nexora-orange-glow), 0 0 40px var(--nexora-orange-glow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section {
+  padding: var(--section-padding);
+}
