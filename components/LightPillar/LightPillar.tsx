@@ -18,6 +18,16 @@ interface LightPillarProps {
     quality?: 'low' | 'medium' | 'high';
 }
 
+function detectWebGL(): boolean {
+    if (typeof window === 'undefined') return true;
+    try {
+        const canvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    } catch {
+        return false;
+    }
+}
+
 const LightPillar: React.FC<LightPillarProps> = ({
     topColor = '#5227FF',
     bottomColor = '#FF9FFC',
@@ -42,15 +52,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
     const geometryRef = useRef<THREE.BufferGeometry | null>(null);
     const mouseRef = useRef(new THREE.Vector2(0, 0));
     const timeRef = useRef(0);
-    const [webGLSupported, setWebGLSupported] = useState(true);
-
-    useEffect(() => {
-        const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        if (!gl) {
-            setWebGLSupported(false);
-        }
-    }, []);
+    const [webGLSupported, setWebGLSupported] = useState(() => detectWebGL());
 
     useEffect(() => {
         if (!containerRef.current || !webGLSupported) return;
@@ -96,7 +98,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
                 depth: false
             });
         } catch (error) {
-            setWebGLSupported(false);
+            setTimeout(() => setWebGLSupported(false), 0);
             return;
         }
 
